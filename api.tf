@@ -68,6 +68,10 @@ resource "aws_api_gateway_deployment" "this" {
       aws_api_gateway_method.proxy-any.authorization,
       aws_api_gateway_integration.root-integration.id,
       aws_api_gateway_integration.proxy-integration.id,
+      # An integration keeps its id when its target changes (e.g. the app starts routing through an alias).
+      # Without the uri here, the stage would keep invoking the old target.
+      aws_api_gateway_integration.root-integration.uri,
+      aws_api_gateway_integration.proxy-integration.uri,
       join(",", [for a in aws_api_gateway_authorizer.cognito : a.id])
     ]))
   }

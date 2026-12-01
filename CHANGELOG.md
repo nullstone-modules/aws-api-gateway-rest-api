@@ -1,3 +1,6 @@
+# 0.3.1 (Dec 01, 2026)
+* Redeploy the API when the Lambda integration target changes, so the stage follows the app when it starts or stops routing through an alias. Existing APIs redeploy once on the next apply.
+
 # 0.3.0 (Jun 18, 2026)
 * Add optional `cognito-user-pool` connection (contract `datastore/aws/cognito`). When connected, the API Gateway secures all routes with a Cognito user pool authorizer.
 
