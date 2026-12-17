@@ -37,7 +37,9 @@ resource "aws_api_gateway_integration" "root-integration" {
   http_method             = aws_api_gateway_method.root-any.http_method
   integration_http_method = "POST"
   type                    = "AWS_PROXY"
-  uri                     = local.invoke_arn
+  uri                     = local.integration_uri
+  response_transfer_mode  = local.response_transfer_mode
+  timeout_milliseconds    = local.integration_timeout_ms
 }
 
 resource "aws_api_gateway_integration" "proxy-integration" {
@@ -46,7 +48,9 @@ resource "aws_api_gateway_integration" "proxy-integration" {
   http_method             = aws_api_gateway_method.proxy-any.http_method
   integration_http_method = "POST"
   type                    = "AWS_PROXY"
-  uri                     = local.invoke_arn
+  uri                     = local.integration_uri
+  response_transfer_mode  = local.response_transfer_mode
+  timeout_milliseconds    = local.integration_timeout_ms
 }
 
 resource "aws_api_gateway_deployment" "this" {

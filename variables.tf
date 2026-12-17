@@ -38,3 +38,13 @@ A list of endpoint types to configure. Valid values that can be included in the 
 NOTE: Using EDGE can cause issues when destroying the Certificate attached to the API Gateway. See https://repost.aws/questions/QUSFWvstLxTeGDHf6Xc7hGjw/api-gateway-cannot-remove-acm-certificate
 EOF
 }
+
+variable "enable_response_streaming" {
+  type        = bool
+  default     = false
+  description = <<EOF
+Stream responses to the client instead of buffering them, for up to 15 minutes and beyond the 10MB payload limit.
+The application must use the Lambda response streaming format (e.g. `awslambda.streamifyResponse` with `awslambda.HttpResponseStream.from`).
+Otherwise, the API Gateway responds with a 500 error.
+EOF
+}
